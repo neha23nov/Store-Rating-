@@ -51,7 +51,7 @@ normal users, store owners, and stores.
 ```bash
 cd frontend
 npm install
-npm run dev   # starts the SPA on http://localhost:5173 (proxies /api to :5000)
+npm run dev   
 ```
 
 Open http://localhost:5173.
