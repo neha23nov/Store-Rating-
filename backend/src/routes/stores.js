@@ -6,9 +6,7 @@ const router = express.Router();
 
 const SORTABLE_COLUMNS = new Set(['name', 'email', 'address', 'overall_rating']);
 
-// GET /api/stores?search=&sortBy=&sortDir=
-// Available to any authenticated user. Includes overall rating and,
-// for normal users, the rating they personally submitted (if any).
+
 router.get('/', authenticate, async (req, res) => {
   try {
     const { search = '', sortBy = 'name', sortDir = 'asc' } = req.query;

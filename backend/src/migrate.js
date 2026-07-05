@@ -1,8 +1,4 @@
-/**
- * Runs schema.sql against DATABASE_URL, then ensures an initial
- * System Administrator account exists (created from .env values) so
- * there's always a way to log in and start managing the platform.
- */
+
 require('dotenv').config();
 const fs = require('fs');
 const path = require('path');
@@ -13,9 +9,6 @@ async function run() {
   const schemaPath = path.join(__dirname, '..', 'schema.sql');
   const schemaSql = fs.readFileSync(schemaPath, 'utf8');
 
-  // multipleStatements is only enabled here, for running the schema file;
-  // the app's normal pool (db.js) does NOT enable it, to avoid SQL injection
-  // via stacked queries in regular request handling.
   const connection = await mysql.createConnection({
     uri: process.env.DATABASE_URL,
     multipleStatements: true,

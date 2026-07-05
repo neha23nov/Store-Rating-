@@ -37,11 +37,9 @@ store-rating-app/
 cd backend
 npm install
 cp .env.example .env
-# edit .env: set DATABASE_URL (e.g. mysql://root:@localhost:3306/store_ratings
-# for a default XAMPP setup with no root password), JWT_SECRET, and the
-# ADMIN_* bootstrap values
-npm run migrate   # creates tables + the first admin account
-npm run dev       # starts the API on http://localhost:5000
+
+npm run migrate  
+npm run dev       
 ```
 
 Log in with the `ADMIN_EMAIL` / `ADMIN_PASSWORD` you set in `.env` to access

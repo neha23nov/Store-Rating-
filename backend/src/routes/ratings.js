@@ -5,7 +5,7 @@ const { validateRating } = require('../utils/validators');
 
 const router = express.Router();
 
-// Normal users submit or update (upsert) their rating for a store.
+
 router.post('/', authenticate, authorize('NORMAL'), async (req, res) => {
   try {
     const { storeId, rating } = req.body;

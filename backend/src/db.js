@@ -8,8 +8,7 @@ const pool = mysql.createPool({
 });
 
 module.exports = {
-  // Wraps mysql2's [rows, fields] tuple to look like pg's { rows } shape
-  // so the rest of the app can stay written the same way either way.
+ 
   query: async (sql, params = []) => {
     const [rows] = await pool.query(sql, params);
     return { rows };
